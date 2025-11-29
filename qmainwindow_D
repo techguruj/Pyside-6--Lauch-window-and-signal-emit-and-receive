@@ -1,0 +1,39 @@
+import sys
+from PySide6.QtWidgets import QApplication, QMainWindow, QPushButton
+
+
+class MainWindow(QMainWindow):
+    def __init__(self):
+        super().__init__()
+        self.setWindowTitle("Main Window")
+        self.setGeometry(100, 100, 400, 300)
+        
+        # Create push button
+        self.button = QPushButton("Click Me", self)
+        self.button.setGeometry(150, 120, 100, 40)
+        
+        # Connect button signal to slot
+        self.button.clicked.connect(self.print_hello)
+        
+        #option1:
+        # self.button.click()
+
+        #option2:
+        # from PySide6.QtCore import QMetaObject, Qt
+        # QMetaObject.invokeMethod(self.button, "click", Qt.QueuedConnection)
+
+        #optoin3:
+        # Call the slot directly
+        self.print_hello()
+    
+        
+
+    def print_hello(self):
+        print("hello")
+
+
+if __name__ == "__main__":
+    app = QApplication(sys.argv)
+    window = MainWindow()
+    window.show()
+    sys.exit(app.exec())
